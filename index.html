@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>غفورة للحلويات - أجود الحلويات التونسية التقليدية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'arabic': ['Cairo', 'Amiri', 'sans-serif'],
+            },
+            colors: {
+              'gold': '#D4AF37',
+              'dark-gold': '#B8941F',
+              'light-gold': '#F4E4BC',
+              'tunisian-green': '#1B5E20',
+              'warm-beige': '#F5F1E8'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Cairo', 'Amiri', sans-serif;
+      }
+      .hero-gradient {
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(27, 94, 32, 0.8));
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      }
+      .parallax {
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .animate-fade-in {
+        animation: fadeIn 1s ease-in;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .cart-drawer {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      .cart-drawer.open {
+        transform: translateX(0);
+      }
+      .modal {
+        display: none;
+      }
+      .modal.active {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body class="bg-warm-beige min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center space-x-reverse space-x-4">
+            <i class="fas fa-cookie-bite text-gold text-3xl"></i>
+            <h1 class="text-2xl font-bold text-tunisian-green">غفورة للحلويات</h1>
+          </div>
+          
+          <div class="hidden md:flex items-center space-x-reverse space-x-8">
+            <a href="#home" class="text-tunisian-green hover:text-gold transition-colors">الرئيسية</a>
+            <a href="#products" class="text-tunisian-green hover:text-gold transition-colors">المنتجات</a>
+            <a href="#about" class="text-tunisian-green hover:text-gold transition-colors">من نحن</a>
+            <a href="#contact" class="text-tunisian-green hover:text-gold transition-colors">اتصل بنا</a>
+          </div>
+          
+          <div class="flex items-center space-x-reverse space-x-4">
+            <button id="cartBtn" class="relative bg-gold text-white px-4 py-2 rounded-lg hover:bg-dark-gold transition-colors">
+              <i class="fas fa-shopping-cart ml-2"></i>
+              السلة
+              <span id="cartCount" class="absolute -top-2 -left-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm">0</span>
+            </button>
+            <button id="mobileMenuBtn" class="md:hidden text-tunisian-green">
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center parallax" style="background-image: url('https://images.unsplash.com/photo-1646578515903-67873a5398f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3OTY1fDB8MXxzZWFyY2h8MXx8dHVuaXNpYW4lMkNzd2VldHMlMkNiYWtsYXZhJTJDdHJhZGl0aW9uYWwlMkNkZXNzZXJ0c3xlbnwwfDB8MHx8MTc1NjIyOTM3Mnww&ixlib=rb-4.1.0&q=80&w=1080');">
+      <div class="absolute inset-0 hero-gradient"></div>
+      <div class="relative z-10 text-center text-white animate-fade-in">
+        <h2 class="text-5xl md:text-7xl font-bold mb-6">غفورة للحلويات</h2>
+        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">أجود الحلويات التونسية التقليدية بنكهة أصيلة وجودة عالية</p>
+        <button data-cta="shop-now" class="bg-gold text-tunisian-green px-8 py-4 rounded-lg text-xl font-semibold hover:bg-light-gold transition-all transform hover:scale-105">
+          تسوق الآن
+        </button>
+      </div>
+    </section>
+
+    <!-- Second Hero Section -->
+    <section class="relative h-96 flex items-center justify-center parallax mt-16" style="background-image: url('https://images.unsplash.com/photo-1586451817298-aa7ed94343f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fGFyYWJpYyUyQ3N3ZWV0cyUyQ2hvbmV5JTJDbnV0cyUyQ3RyYWRpdGlvbmFsfGVufDB8MHwwfHwxNzU2MjI5Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080');">
+      <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+      <div class="relative z-10 text-center text-white">
+        <h3 class="text-4xl font-bold mb-4">تراث من النكهات الأصيلة</h3>
+        <p class="text-lg max-w-xl mx-auto">نحضر لكم أشهى الحلويات التونسية بوصفات عريقة توارثناها عبر الأجيال</p>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h3 class="text-4xl font-bold text-center text-tunisian-green mb-12">لماذا غفورة للحلويات؟</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="text-center card-hover bg-warm-beige p-8 rounded-lg">
+            <img src="https://images.unsplash.com/photo-1624516995251-b3ba0531affa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fHF1YWxpdHklMkNwcmVtaXVtJTJDaW5ncmVkaWVudHN8ZW58MHwyfDB8fDE3NTYyMjkzNzR8MA&ixlib=rb-4.1.0&q=80&w=400" alt="جودة عالية" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+            <i class="fas fa-star text-gold text-4xl mb-4"></i>
+            <h4 class="text-xl font-semibold text-tunisian-green mb-2">جودة عالية</h4>
+            <p class="text-gray-600">نستخدم أجود المكونات الطبيعية لضمان أفضل طعم ونكهة</p>
+          </div>
+          <div class="text-center card-hover bg-warm-beige p-8 rounded-lg">
+            <img src="https://images.unsplash.com/photo-1637006618294-8a0fee5ae8d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjkyfDB8MXxzZWFyY2h8MXx8dHJhZGl0aW9uYWwlMkNoZXJpdGFnZSUyQ2F1dGhlbnRpY3xlbnwwfDJ8MHx8MTc1NjIyOTM3NHww&ixlib=rb-4.1.0&q=80&w=400" alt="وصفات تقليدية" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+            <i class="fas fa-heart text-gold text-4xl mb-4"></i>
+            <h4 class="text-xl font-semibold text-tunisian-green mb-2">وصفات تقليدية</h4>
+            <p class="text-gray-600">وصفات أصيلة توارثناها عبر الأجيال مع لمسة عصرية</p>
+          </div>
+          <div class="text-center card-hover bg-warm-beige p-8 rounded-lg">
+            <img src="https://images.unsplash.com/photo-1756024629561-9ac177303fe1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fGRlbGl2ZXJ5JTJDZmFzdCUyQ3NlcnZpY2V8ZW58MHwyfDB8fDE3NTYyMjkzNzV8MA&ixlib=rb-4.1.0&q=80&w=400" alt="توصيل سريع" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+            <i class="fas fa-shipping-fast text-gold text-4xl mb-4"></i>
+            <h4 class="text-xl font-semibold text-tunisian-green mb-2">توصيل سريع</h4>
+            <p class="text-gray-600">نوصل طلباتكم بسرعة وأمان للحفاظ على جودة المنتجات</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-warm-beige">
+      <div class="container mx-auto px-4">
+        <h3 class="text-4xl font-bold text-center text-tunisian-green mb-12">منتجاتنا المميزة</h3>
+        <div id="productsGrid" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h3 class="text-4xl font-bold text-center text-tunisian-green mb-12">آراء عملائنا</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-warm-beige p-6 rounded-lg text-center">
+            <img src="https://images.unsplash.com/photo-1741336649503-0e4e4e1f7f97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3OTY1fDB8MXxzZWFyY2h8MXx8aGFwcHklMkNjdXN0b21lciUyQ3dvbWFuJTJDcG9ydHJhaXR8ZW58MHwxfDB8fDE3NTYyMjkzNzZ8MA&ixlib=rb-4.1.0&q=80&w=400" alt="عميلة راضية" class="w-16 h-16 rounded-full mx-auto mb-4 object-cover">
+            <p class="text-gray-600 mb-4">"حلويات رائعة بطعم أصيل، تذكرني بحلويات جدتي"</p>
+            <h5 class="font-semibold text-tunisian-green">فاطمة أحمد</h5>
+            <div class="text-gold mt-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="bg-warm-beige p-6 rounded-lg text-center">
+            <img src="https://images.unsplash.com/photo-1703759354715-17fcbeea4b66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjkyfDB8MXxzZWFyY2h8MXx8c2F0aXNmaWVkJTJDY3VzdG9tZXIlMkNtYW4lMkNwb3J0cmFpdHxlbnwwfDF8MHx8MTc1NjIyOTM3Nnww&ixlib=rb-4.1.0&q=80&w=400" alt="عميل راضي" class="w-16 h-16 rounded-full mx-auto mb-4 object-cover">
+            <p class="text-gray-600 mb-4">"جودة ممتازة وتوصيل سريع، أنصح الجميع بتجربة منتجاتهم"</p>
+            <h5 class="font-semibold text-tunisian-green">محمد علي</h5>
+            <div class="text-gold mt-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="bg-warm-beige p-6 rounded-lg text-center">
+            <img src="https://images.unsplash.com/photo-1575433287483-8ec588f72417?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fGhhcHB5JTJDd29tYW4lMkNjdXN0b21lciUyQ3NtaWxlfGVufDB8MXwwfHwxNzU2MjI5Mzc3fDA&ixlib=rb-4.1.0&q=80&w=400" alt="عميلة سعيدة" class="w-16 h-16 rounded-full mx-auto mb-4 object-cover">
+            <p class="text-gray-600 mb-4">"أفضل حلويات تونسية جربتها، طعم لا يُنسى"</p>
+            <h5 class="font-semibold text-tunisian-green">عائشة بن سالم</h5>
+            <div class="text-gold mt-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-warm-beige">
+      <div class="container mx-auto px-4">
+        <h3 class="text-4xl font-bold text-center text-tunisian-green mb-12">الأسئلة الشائعة</h3>
+        <div class="max-w-3xl mx-auto space-y-4">
+          <div class="bg-white rounded-lg p-6">
+            <button class="faq-toggle w-full text-right flex justify-between items-center text-tunisian-green font-semibold">
+              <i class="fas fa-chevron-down transition-transform"></i>
+              <span>كم يستغرق التوصيل؟</span>
+            </button>
+            <div class="faq-content hidden mt-4 text-gray-600">
+              <p>نوصل طلباتكم خلال 24-48 ساعة داخل تونس العاصمة، و2-3 أيام للمحافظات الأخرى.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg p-6">
+            <button class="faq-toggle w-full text-right flex justify-between items-center text-tunisian-green font-semibold">
+              <i class="fas fa-chevron-down transition-transform"></i>
+              <span>هل تتوفر خدمة الدفع عند الاستلام؟</span>
+            </button>
+            <div class="faq-content hidden mt-4 text-gray-600">
+              <p>نعم، نوفر خدمة الدفع عند الاستلام بالإضافة إلى الدفع الإلكتروني.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg p-6">
+            <button class="faq-toggle w-full text-right flex justify-between items-center text-tunisian-green font-semibold">
+              <i class="fas fa-chevron-down transition-transform"></i>
+              <span>كيف أحافظ على جودة الحلويات؟</span>
+            </button>
+            <div class="faq-content hidden mt-4 text-gray-600">
+              <p>ننصح بحفظ الحلويات في مكان بارد وجاف، وتناولها خلال أسبوع من تاريخ الشراء للحصول على أفضل طعم.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h3 class="text-4xl font-bold text-tunisian-green mb-6">قصتنا</h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              بدأت قصة غفورة للحلويات من حب عميق للتراث التونسي وشغف بالحلويات التقليدية. 
+              نحن عائلة تونسية نفتخر بتقديم أجود الحلويات المصنوعة بحب وعناية فائقة.
+            </p>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              نستخدم وصفات عريقة توارثناها عبر الأجيال، مع الحرص على استخدام أجود المكونات الطبيعية 
+              لضمان الحصول على طعم أصيل ونكهة لا تُنسى.
+            </p>
+            <button data-cta="learn-more" class="bg-gold text-white px-6 py-3 rounded-lg hover:bg-dark-gold transition-colors">
+              اعرف المزيد
+            </button>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1586451817298-aa7ed94343f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3OTY1fDB8MXxzZWFyY2h8MXx8dHJhZGl0aW9uYWwlMkN0dW5pc2lhbiUyQ2tpdGNoZW4lMkNjb29raW5nJTJDaGVyaXRhZ2V8ZW58MHwwfDB8fDE3NTYyMjkzNzd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="مطبخ تقليدي" class="w-full h-96 object-cover rounded-lg shadow-lg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-tunisian-green text-white">
+      <div class="container mx-auto px-4">
+        <h3 class="text-4xl font-bold text-center mb-12">تواصل معنا</h3>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <h4 class="text-2xl font-semibold mb-6">معلومات التواصل</h4>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <i class="fas fa-map-marker-alt text-gold ml-4"></i>
+                <span>شارع الحبيب بورقيبة، تونس العاصمة</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-phone text-gold ml-4"></i>
+                <span>+216 71 123 456</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope text-gold ml-4"></i>
+                <span>info@ghafoura-sweets.tn</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-clock text-gold ml-4"></i>
+                <span>السبت - الخميس: 8:00 - 20:00</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-2xl font-semibold mb-6">أرسل لنا رسالة</h4>
+            <form id="contactForm" class="space-y-4">
+              <input type="text" placeholder="الاسم الكامل" class="w-full p-3 rounded-lg text-gray-800" required>
+              <input type="email" placeholder="البريد الإلكتروني" class="w-full p-3 rounded-lg text-gray-800" required>
+              <textarea placeholder="رسالتك" rows="4" class="w-full p-3 rounded-lg text-gray-800" required></textarea>
+              <button type="submit" class="bg-gold text-tunisian-green px-6 py-3 rounded-lg hover:bg-light-gold transition-colors w-full">
+                إرسال الرسالة
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center space-x-reverse space-x-4 mb-4">
+              <i class="fas fa-cookie-bite text-gold text-2xl"></i>
+              <h5 class="text-xl font-bold">غفورة للحلويات</h5>
+            </div>
+            <p class="text-gray-400">أجود الحلويات التونسية التقليدية بنكهة أصيلة وجودة عالية</p>
+          </div>
+          <div>
+            <h5 class="text-lg font-semibold mb-4">روابط سريعة</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li><a href="#home" class="hover:text-gold transition-colors">الرئيسية</a></li>
+              <li><a href="#products" class="hover:text-gold transition-colors">المنتجات</a></li>
+              <li><a href="#about" class="hover:text-gold transition-colors">من نحن</a></li>
+              <li><a href="#contact" class="hover:text-gold transition-colors">اتصل بنا</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-lg font-semibold mb-4">خدماتنا</h5>
+            <ul class="space-y-2 text-gray-400">
+              <li>توصيل مجاني للطلبات فوق 50 دينار</li>
+              <li>حلويات مناسبات خاصة</li>
+              <li>هدايا تقليدية</li>
+              <li>خدمة عملاء 24/7</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-lg font-semibold mb-4">تابعنا</h5>
+            <div class="flex space-x-reverse space-x-4">
+              <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                <i class="fab fa-facebook-f text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                <i class="fab fa-instagram text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                <i class="fab fa-whatsapp text-xl"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                <i class="fab fa-telegram text-xl"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+          <p>&copy; <span data-year></span> غفورة للحلويات. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl z-50 cart-drawer">
+      <div class="p-6 border-b">
+        <div class="flex justify-between items-center">
+          <h3 class="text-xl font-bold text-tunisian-green">سلة التسوق</h3>
+          <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+        <p class="text-gray-500 text-center">السلة فارغة</p>
+      </div>
+      <div class="border-t p-6">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-lg font-semibold">المجموع:</span>
+          <span id="cartTotal" class="text-xl font-bold text-gold">0.00 د.ت</span>
+        </div>
+        <button id="checkoutBtn" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-dark-gold transition-colors disabled:opacity-50" disabled>
+          إتمام الطلب
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center">
+      <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h3 id="modalTitle" class="text-2xl font-bold text-tunisian-green"></h3>
+            <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div id="modalContent">
+            <!-- Modal content will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div id="orderModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center">
+      <div class="bg-white rounded-lg max-w-md w-full mx-4">
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-tunisian-green">تتبع الطلب</h3>
+            <button class="close-modal text-gray-500 hover:text-gray-700">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">رقم الطلب</label>
+              <input type="text" id="orderNumber" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="أدخل رقم الطلب">
+            </div>
+            <button id="trackOrder" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-dark-gold transition-colors">
+              تتبع الطلب
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Modal -->
+    <div id="ctaModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center">
+      <div class="bg-white rounded-lg max-w-md w-full mx-4">
+        <div class="p-6 text-center">
+          <i class="fas fa-cookie-bite text-gold text-4xl mb-4"></i>
+          <h3 class="text-xl font-bold text-tunisian-green mb-4">مرحباً بك في غفورة للحلويات</h3>
+          <p class="text-gray-600 mb-6">اكتشف مجموعتنا الرائعة من الحلويات التونسية التقليدية</p>
+          <div class="space-y-3">
+            <button class="close-modal w-full bg-gold text-white py-3 rounded-lg hover:bg-dark-gold transition-colors">
+              تصفح المنتجات
+            </button>
+            <button class="close-modal w-full bg-gray-200 text-gray-700 py-3 rounded-lg hover:bg-gray-300 transition-colors">
+              إغلاق
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const APP_ID = 'cmesti7qi037c6lfea5m9nes6';
+      const API_BASE = '/api/' + APP_ID;
+      
+      // Products data with real Tunisian sweets
+      const products = [
+        {
+          id: 1,
+          name: 'المقروض التونسي',
+          price: 25.50,
+          image: 'https://images.unsplash.com/photo-1681579289875-6c1b0f2129f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3OTY1fDB8MXxzZWFyY2h8MXx8bWFrcm91ZGglMkN0dW5pc2lhbiUyQ3N3ZWV0cyUyQ3NlbW9saW5hJTJDZGF0ZXN8ZW58MHwyfDB8fDE3NTYyMjkzNzh8MA&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'حلوى تقليدية تونسية مصنوعة من السميد والتمر بنكهة ماء الورد',
+          category: 'تقليدية',
+          ingredients: 'سميد، تمر، سكر، ماء الورد، زيت الزيتون'
+        },
+        {
+          id: 2,
+          name: 'البقلاوة التونسية',
+          price: 32.00,
+          image: 'https://images.unsplash.com/photo-1621757540373-d6c6b7bc3209?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fGJha2xhdmElMkN0dW5pc2lhbiUyQ3BoeWxsbyUyQ251dHMlMkNob25leXxlbnwwfDJ8MHx8MTc1NjIyOTM3OHww&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'طبقات رقيقة من العجين محشوة بالمكسرات ومغطاة بالعسل',
+          category: 'مكسرات',
+          ingredients: 'عجين رقيق، لوز، فستق، عسل، سمن'
+        },
+        {
+          id: 3,
+          name: 'الزلابية',
+          price: 18.75,
+          image: 'https://images.unsplash.com/photo-1591122868568-6b81da35b158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fHpsYWJpYSUyQ3R1bmlzaWFuJTJDZnJpZWQlMkNzd2VldCUyQ3N5cnVwfGVufDB8MnwwfHwxNzU2MjI5Mzc5fDA&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'حلوى مقلية بشكل حلزوني مغموسة في الشربات المعطر',
+          category: 'مقلية',
+          ingredients: 'دقيق، خميرة، سكر، ماء الزهر، زيت للقلي'
+        },
+        {
+          id: 4,
+          name: 'الدقلة',
+          price: 28.25,
+          image: 'https://images.unsplash.com/photo-1681122449774-e8ae4bc2cd92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjkyfDB8MXxzZWFyY2h8MXx8ZGVnbGV0JTJDZGF0ZXMlMkN0dW5pc2lhbiUyQ3ByZW1pdW0lMkNkcmllZHxlbnwwfDJ8MHx8MTc1NjIyOTM3OXww&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'أجود أنواع التمر التونسي المحشو باللوز والمكسرات',
+          category: 'تمور',
+          ingredients: 'تمر دقلة، لوز، جوز، عسل طبيعي'
+        },
+        {
+          id: 5,
+          name: 'المشموم',
+          price: 22.50,
+          image: 'https://images.unsplash.com/photo-1681579289875-6c1b0f2129f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fG1hc2htb29tJTJDdHVuaXNpYW4lMkNjb29raWVzJTJDdHJhZGl0aW9uYWwlMkNzZXNhbWV8ZW58MHwyfDB8fDE3NTYyMjkzNzl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'كعك تقليدي مقرمش بالسمسم ونكهة الليمون',
+          category: 'كعك',
+          ingredients: 'دقيق، سمسم، زبدة، سكر، ليمون'
+        },
+        {
+          id: 6,
+          name: 'الغريبة',
+          price: 20.00,
+          image: 'https://images.unsplash.com/photo-1571995619122-3fa5496ce09f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3OTY1fDB8MXxzZWFyY2h8MXx8Z2hyYWliYSUyQ3R1bmlzaWFuJTJDc2hvcnRicmVhZCUyQ2FsbW9uZHMlMkNwb3dkZXJlZHxlbnwwfDJ8MHx8MTc1NjIyOTM4MHww&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'كعك هش ومقرمش باللوز المطحون والسكر البودرة',
+          category: 'كعك',
+          ingredients: 'لوز مطحون، سكر بودرة، زبدة، ماء الورد'
+        },
+        {
+          id: 7,
+          name: 'حلوى اللوز',
+          price: 35.75,
+          image: 'https://images.unsplash.com/photo-1571756681237-bec114be6320?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fGFsbW9uZCUyQ3N3ZWV0cyUyQ3R1bmlzaWFuJTJDbWFyemlwYW4lMkN0cmFkaXRpb25hbHxlbnwwfDJ8MHx8MTc1NjIyOTM4MHww&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'حلوى فاخرة من اللوز المطحون والسكر بأشكال جميلة',
+          category: 'مكسرات',
+          ingredients: 'لوز مطحون، سكر، بياض البيض، ماء الورد'
+        },
+        {
+          id: 8,
+          name: 'الكعك بالتمر',
+          price: 24.00,
+          image: 'https://images.unsplash.com/photo-1591122868568-6b81da35b158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYxN3wwfDF8c2VhcmNofDF8fGRhdGUlMkNjb29raWVzJTJDdHVuaXNpYW4lMkNmaWxsZWQlMkN0cmFkaXRpb25hbHxlbnwwfDJ8MHx8MTc1NjIyOTM4MHww&ixlib=rb-4.1.0&q=80&w=1080',
+          description: 'كعك محشو بعجينة التمر الطبيعية والقرفة',
+          category: 'كعك',
+          ingredients: 'دقيق، تمر، قرفة، زبدة، سكر'
+        }
+      ];
+
+      let cart = JSON.parse(localStorage.getItem('ghafoura_cart')) || [];
+
+      // Initialize app
+      document.addEventListener('DOMContentLoaded', function() {
+        loadProducts();
+        updateCartUI();
+        initializeEventListeners();
+        setCurrentYear();
+      });
+
+      // Set current year in footer
+      function setCurrentYear() {
+        const yearElement = document.querySelector('[data-year]');
+        if (yearElement) {
+          yearElement.textContent = new Date().getFullYear();
+        }
+      }
+
+      // Load products
+      function loadProducts() {
+        const productsGrid = document.getElementById('productsGrid');
+        productsGrid.innerHTML = products.map(product => `
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+            <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-semibold text-tunisian-green mb-2">${product.name}</h4>
+              <p class="text-gray-600 mb-4 text-sm">${product.description}</p>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-2xl font-bold text-gold">${product.price.toFixed(2)} د.ت</span>
+                <span class="bg-light-gold text-tunisian-green px-2 py-1 rounded text-sm">${product.category}</span>
+              </div>
+              <div class="space-y-2">
+                <button onclick="viewProduct(${product.id})" class="w-full bg-gray-200 text-tunisian-green py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                  عرض التفاصيل
+                </button>
+                <button onclick="addToCart(${product.id})" class="w-full bg-gold text-white py-2 rounded-lg hover:bg-dark-gold transition-colors">
+                  أضف للسلة
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // View product details
+      function viewProduct(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const modal = document.getElementById('productModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+
+        modalTitle.textContent = product.name;
+        modalContent.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover rounded-lg">
+            </div>
+            <div>
+              <p class="text-gray-600 mb-4">${product.description}</p>
+              <div class="mb-4">
+                <h5 class="font-semibold text-tunisian-green mb-2">المكونات:</h5>
+                <p class="text-sm text-gray-600">${product.ingredients}</p>
+              </div>
+              <div class="mb-4">
+                <span class="bg-light-gold text-tunisian-green px-3 py-1 rounded">${product.category}</span>
+              </div>
+              <div class="flex justify-between items-center mb-6">
+                <span class="text-3xl font-bold text-gold">${product.price.toFixed(2)} د.ت</span>
+              </div>
+              <button onclick="addToCart(${product.id}); closeModal()" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-dark-gold transition-colors">
+                أضف للسلة
+              </button>
+            </div>
+          </div>
+        `;
+
+        modal.classList.add('active');
+      }
+
+      // Add to cart
+      function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const existingItem = cart.find(item => item.id === productId);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ ...product, quantity: 1 });
+        }
+
+        localStorage.setItem('ghafoura_cart', JSON.stringify(cart));
+        updateCartUI();
+        showNotification('تم إضافة المنتج للسلة بنجاح');
+      }
+
+      // Update cart UI
+      function updateCartUI() {
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        cartCount.textContent = totalItems;
+        cartTotal.textContent = totalPrice.toFixed(2) + ' د.ت';
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = '<p class="text-gray-500 text-center">السلة فارغة</p>';
+          checkoutBtn.disabled = true;
+        } else {
+          cartItems.innerHTML = cart.map(item => `
+            <div class="flex items-center justify-between border-b pb-4 mb-4">
+              <div class="flex items-center space-x-reverse space-x-4">
+                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                <div>
+                  <h5 class="font-semibold">${item.name}</h5>
+                  <p class="text-sm text-gray-600">${item.price.toFixed(2)} د.ت</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-reverse space-x-2">
+                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                <span class="mx-2">${item.quantity}</span>
+                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                <button onclick="removeFromCart(${item.id})" class="text-red-500 mr-2">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+          checkoutBtn.disabled = false;
+        }
+      }
+
+      // Update quantity
+      function updateQuantity(productId, newQuantity) {
+        if (newQuantity <= 0) {
+          removeFromCart(productId);
+          return;
+        }
+
+        const item = cart.find(item => item.id === productId);
+        if (item) {
+          item.quantity = newQuantity;
+          localStorage.setItem('ghafoura_cart', JSON.stringify(cart));
+          updateCartUI();
+        }
+      }
+
+      // Remove from cart
+      function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        localStorage.setItem('ghafoura_cart', JSON.stringify(cart));
+        updateCartUI();
+        showNotification('تم حذف المنتج من السلة');
+      }
+
+      // Initialize event listeners
+      function initializeEventListeners() {
+        // Cart drawer
+        document.getElementById('cartBtn').addEventListener('click', () => {
+          document.getElementById('cartDrawer').classList.add('open');
+        });
+
+        document.getElementById('closeCart').addEventListener('click', () => {
+          document.getElementById('cartDrawer').classList.remove('open');
+        });
+
+        // Checkout
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+          if (cart.length === 0) return;
+          
+          const orderNumber = 'GH' + Date.now().toString().slice(-6);
+          showNotification(`تم إرسال طلبكم بنجاح! رقم الطلب: ${orderNumber}`);
+          
+          // Clear cart
+          cart = [];
+          localStorage.setItem('ghafoura_cart', JSON.stringify(cart));
+          updateCartUI();
+          document.getElementById('cartDrawer').classList.remove('open');
+        });
+
+        // Modal handlers
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.querySelectorAll('.close-modal').forEach(btn => {
+          btn.addEventListener('click', closeModal);
+        });
+
+        // Click outside to close modals
+        document.addEventListener('click', (e) => {
+          if (e.target.classList.contains('modal')) {
+            closeModal();
+          }
+        });
+
+        // Escape key to close modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModal();
+          }
+        });
+
+        // CTA buttons
+        document.querySelectorAll('[data-cta]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const ctaType = e.target.getAttribute('data-cta');
+            if (ctaType === 'shop-now') {
+              document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            } else {
+              document.getElementById('ctaModal').classList.add('active');
+            }
+          });
+        });
+
+        // FAQ toggles
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+          toggle.addEventListener('click', () => {
+            const content = toggle.nextElementSibling;
+            const icon = toggle.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+          });
+        });
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          showNotification('شكراً لتواصلكم معنا! سنرد عليكم في أقرب وقت');
+          e.target.reset();
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+      }
+
+      // Close modal
+      function closeModal() {
+        document.querySelectorAll('.modal').forEach(modal => {
+          modal.classList.remove('active');
+        });
+      }
+
+      // Show notification
+      function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'fixed top-4 right-4 bg-gold text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-fade-in';
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      }
+
+      console.log('🚀 غفورة للحلويات initialized with ID:', APP_ID);
+    </script>
+  </body>
+</html>
